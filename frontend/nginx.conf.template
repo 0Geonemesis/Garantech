@@ -1,0 +1,21 @@
+server {
+    listen ${PORT};
+    server_name _;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # SPA: cualquier ruta cae en index.html
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Cache largo para archivos con hash
+    location ~* \.(?:js|css|woff2?|ico|png|jpg|svg)$ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+    }
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+}
